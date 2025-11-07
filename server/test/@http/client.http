@@ -1,0 +1,43 @@
+@BASE_URL=http://localhost:3000
+
+### Create a link​
+# @name create_short_url
+curl \
+  --request 'POST' \
+  --url '{{BASE_URL}}/links' \
+  --header 'Content-Type: application/json' \
+  --data '
+    {
+      "originalUrl": "",
+      "shortUrl": ""
+    }
+  '
+### Retrieve a list of links with optional filtering, sorting, and pagination
+# @name get_links
+curl \
+  --request 'GET' \
+  --url '{{BASE_URL}}/links'
+
+### Export links
+# @name export_links_to_csv
+curl \
+  --request 'POST' \
+  --url '{{BASE_URL}}/links/export'
+
+### Retrieve a short link by its original URL
+# @name link_by_original_url
+curl \
+  --request 'GET' \
+  --url '{{BASE_URL}}/links/:shortUrl'
+
+### Increase access count of a link
+# @name link_access_count
+curl \
+  --request 'PATCH' \
+  --url '{{BASE_URL}}/links/:id'
+
+### Delete a link by its unique identifier. This action is irreversible.
+# @name link_access_count
+curl \
+  --request 'DELETE' \
+  --url '{{BASE_URL}}/links/:id'
